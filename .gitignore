@@ -1,0 +1,22 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets and tokens
+.env
+.garminconnect/
+.streamlit/secrets.toml
+
+# Data: raw is kept as an (empty) directory, everything else is rebuilt
+data/*
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+*.duckdb
+*.duckdb.wal
+
+# Local tool settings and the demo dataset
+.claude/settings.local.json
+demo-data/

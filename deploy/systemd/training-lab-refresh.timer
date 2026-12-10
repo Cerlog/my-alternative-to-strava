@@ -1,0 +1,11 @@
+[Unit]
+Description=Training lab: daily refresh
+
+[Timer]
+# Every morning at 06:30, and catch up after the laptop was off.
+OnCalendar=*-*-* 06:30:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

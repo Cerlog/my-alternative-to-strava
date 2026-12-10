@@ -1,0 +1,28 @@
+# docker compose up -d        -> your dashboard on http://localhost:8501 (connect Garmin under Settings)
+# docker compose --profile demo up demo   -> the demo athlete on http://localhost:8502
+services:
+  app:
+    build: .
+    image: training-lab
+    restart: unless-stopped
+    # Only this computer can open it. To use it from your phone on your home network, change to
+    # "8501:8501" AND set DASHBOARD_PASSWORD + TRAINING_LAB_LAN=1 below (see README).
+    ports: ["127.0.0.1:8501:8501"]
+    volumes: ["training-data:/data"]
+    environment:
+      TZ: ${TZ:-UTC}  # your time zone, e.g. Europe/Copenhagen, so the daily sync runs at SYNC_HOUR local time
+      SYNC_HOUR: ${SYNC_HOUR:-6}
+      TRAINING_LAB_LAN: ${TRAINING_LAB_LAN:-0}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:-}
+
+  demo:
+    profiles: [demo]
+    build: .
+    image: training-lab
+    ports: ["127.0.0.1:8502:8501"]
+    environment:
+      TRAINING_LAB_DEMO: "1"
+      TRAINING_LAB_DATA: /tmp/demo
+
+volumes:
+  training-data:

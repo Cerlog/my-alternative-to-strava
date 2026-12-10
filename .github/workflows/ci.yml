@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t training-lab .
+      - name: Demo container starts and is healthy
+        run: |
+          docker run -d --name demo -p 8501:8501 -e TRAINING_LAB_DEMO=1 -e TRAINING_LAB_DATA=/tmp/demo training-lab
+          for i in $(seq 60); do curl -sf http://127.0.0.1:8501/_stcore/health && exit 0; sleep 2; done
+          docker logs demo; exit 1

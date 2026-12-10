@@ -1,0 +1,59 @@
+[server]
+# Rerun the app automatically when a source file (including stats/ and transform/) is saved.
+runOnSave = true
+
+[client]
+toolbarMode = "minimal"
+
+# Light and dark themes (the viewer picks in the app menu); one teal accent, one colour per sport.
+# Charts colour sports in alphabetical order: cycling, running, strength, walking, ...
+[theme]
+showWidgetBorder = true
+baseRadius = "10px"
+buttonRadius = "8px"
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+codeFontSize = "0.85rem"
+baseFontSize = 14
+headingFontSizes = ["32px", "24px", "20px", "17px", "15px", "14px"]
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+metricValueFontWeight = 650
+
+[theme.light]
+primaryColor = "#0F766E"
+linkColor = "#0F766E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F7F9"
+codeBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+grayColor = "#64748B"
+blueColor = "#2563EB"
+greenColor = "#16A34A"
+redColor = "#DC2626"
+yellowColor = "#CA8A04"
+orangeColor = "#EA580C"
+violetColor = "#7C3AED"
+chartCategoricalColors = ["#0D9488", "#6366F1", "#F59E0B", "#10B981", "#EC4899", "#64748B", "#0EA5E9", "#A855F7"]
+dataframeBorderColor = "#E2E8F0"
+dataframeHeaderBackgroundColor = "#F6F7F9"
+
+[theme.dark]
+primaryColor = "#2DD4BF"
+linkColor = "#5EEAD4"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#151E2E"
+codeBackgroundColor = "#1E293B"
+textColor = "#F1F5F9"
+borderColor = "#263244"
+grayColor = "#94A3B8"
+blueColor = "#60A5FA"
+greenColor = "#4ADE80"
+redColor = "#F87171"
+yellowColor = "#FACC15"
+orangeColor = "#FB923C"
+violetColor = "#A78BFA"
+chartCategoricalColors = ["#2DD4BF", "#818CF8", "#FBBF24", "#34D399", "#F472B6", "#94A3B8", "#38BDF8", "#C084FC"]
+dataframeBorderColor = "#263244"
+dataframeHeaderBackgroundColor = "#151E2E"
+dataframeHeaderTextColor = "#F1F5F9"

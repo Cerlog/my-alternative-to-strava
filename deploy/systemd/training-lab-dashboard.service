@@ -1,0 +1,12 @@
+[Unit]
+Description=Training lab dashboard on the home network (phone access)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=%h/training-lab
+ExecStart=%h/.local/bin/uv run python -m training_lab.serve
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
