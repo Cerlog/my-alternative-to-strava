@@ -1,8 +1,12 @@
 # Training lab
 
-A private training log and analysis dashboard for your own computer. It pulls your Garmin Connect data
-(rides, runs, walks, Zwift rides synced to Garmin, sleep, resting HR, HRV, steps) and StrongLifts 5×5
-exports into one place, and shows:
+A private training log and analysis dashboard for your own computer: a self-hosted alternative to
+Strava for Garmin, Zwift and StrongLifts 5×5.
+
+![Activities feed: every session grouped by week](docs/screenshots/activities.png)
+
+It pulls your Garmin Connect data (rides, runs, walks, Zwift rides synced to Garmin, sleep, resting HR,
+HRV, steps) and StrongLifts 5×5 exports into one place, and shows:
 
 - **Activities**: a feed of every session across sports, with a full summary per workout: power and heart
   rate traces, zones, power curve, best efforts, how it compares with your recent similar sessions, and
@@ -22,6 +26,46 @@ and your data on your machine. There is no server, account or tracking.
 > [`garminconnect`](https://github.com/cyberjunky/python-garminconnect) library, not an official API,
 > so it can break when Garmin changes things.
 
+## A quick tour
+
+*All screenshots show the built-in demo athlete, not real data.*
+
+**Every workout gets its own summary**: headline numbers, how rested you were going in (form, resting HR,
+sleep, HRV), power and heart rate over time with the elevation profile, time in zones, then the power
+curve with best-effort trophies and a comparison with your similar recent sessions.
+
+![Workout summary](docs/screenshots/workout.png)
+
+**Weekly and monthly summaries**: totals with change against last period, a training calendar, the
+breakdown by sport and by week, and how the period compares with your recent average and last year.
+
+![Monthly summary](docs/screenshots/summaries_month.png)
+
+**Overview**: this week at a glance, training streaks and hours per week by sport.
+
+![Overview](docs/screenshots/overview.png)
+
+**Strength**: StrongLifts 5×5 workouts become estimated one-rep maxes per lift, volume per session,
+progression rates, stalls and deloads.
+
+![Strength page](docs/screenshots/strength.png)
+
+**On your phone**: the same app, laid out for a narrow screen.
+
+<p>
+  <img src="docs/screenshots/phone_activities.png" width="260" alt="Activities on a phone">
+  &nbsp;
+  <img src="docs/screenshots/phone_summaries.png" width="260" alt="Weekly summary on a phone">
+</p>
+
+**Getting started takes three steps** on the welcome page, and everything is adjustable later in
+Settings.
+
+<p>
+  <img src="docs/screenshots/welcome.png" width="49%" alt="Welcome page">
+  <img src="docs/screenshots/settings.png" width="49%" alt="Settings page">
+</p>
+
 ## Try it with demo data
 
 A fictional athlete with 14 months of rides, runs, lifting, sleep and wellness, no account needed:
@@ -37,7 +81,8 @@ uv run python -m training_lab.demo --serve
 ### With Docker (recommended)
 
 ```bash
-git clone <this repo> && cd training-lab
+git clone https://github.com/Cerlog/my-alternative-to-strava.git training-lab
+cd training-lab
 docker compose up -d
 ```
 
@@ -56,6 +101,8 @@ All data lives in the `training-data` Docker volume.
 ### With uv (Python 3.12)
 
 ```bash
+git clone https://github.com/Cerlog/my-alternative-to-strava.git training-lab
+cd training-lab
 uv sync
 uv run streamlit run src/training_lab/app/main.py
 ```
