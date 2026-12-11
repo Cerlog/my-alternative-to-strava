@@ -153,3 +153,7 @@ uv run pytest            # unit tests and every dashboard page, on synthetic dat
 ```
 
 Tests never touch real data: they build small fixture databases and the demo dataset in temp folders.
+
+## Licence
+
+[MIT](LICENSE). The demo data is synthetic. Your own data stays yours and is never part of the repo.
